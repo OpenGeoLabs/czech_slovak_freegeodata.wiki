@@ -1,6 +1,6 @@
 # Default coordinate transformation methods #
 
-Plugin enables user to set default coordinate transformation methods for defined region. These are defined in plugin configuration (by it's maintainers). Each transformation references region(s) for which it is used. User then can choose region (list of regions is generated from configuration) for which he/she wants to set default transformation methods. Transformation methods for chosen region are then added into QGIS configuration. They are then visible in QGIS default transformation settings window (*Settings → Options → Transformations*). If there are some shift grids necessary, plugin will automatically download and apply them.
+Plugin enables user to set default coordinate transformation methods for defined region. Methods may be stored in QGIS configuration, or to QGIS project too. These methods are defined in plugin configuration (by it's maintainers). Each transformation references region(s) for which it is used. User then can choose region (list of regions is generated from configuration) for which he/she wants to set default transformation methods. Transformation methods for chosen region are then added into QGIS configuration or project. They are then visible in QGIS default transformation settings window (*Settings → Options → Transformations*) in case they are saved to QGIS configuration, or in Project Properties window (*Project → Properties → Transformations*) in case they are saved to QGIS projects. If there are some shift grids necessary, plugin will automatically download and apply them.
 
 ## Configuring transformation methods and shift grids ##
 
@@ -33,11 +33,11 @@ To get list of available regions (for which there are transformations defined) i
 
 This will return list of available region codes. To apply transformations for chosen region, following code can be called from `GeoDataDialog` class:
 
-> self.transformations.applyTransforations(region_code)
+> self.transformations.applyTransformations(region_code, destination)
 
-where region_code represents one of strings from list returned by `getRegions()` method.
+where `region_code` represents one of strings from list returned by `getRegions()` method and `destination` is string containing either `CONFIGURATION` (in which case transformations are saved to QGIS configuration), or `PROJECT` (in which case transformations are saved to current QGIS project).
 
-Note this method may be called even without any argument. In that case, all available transformations are applied. However, if there are multiple transformation methods defined for the same pair of coordinate systems for different regions (i.e. transformation method from EPSG:5514 to EPSG:4328 is defined for Czechia, Slovakia and Czechoslovania), only last one defined in `crs_trans.ini` will be actually applied as QGIS default.
+Note this method may be called even without any argument. In that case, all available transformations are applied. However, if there are multiple transformation methods defined for the same pair of coordinate systems for different regions (i.e. transformation method from EPSG:5514 to EPSG:4328 is defined for Czechia, Slovakia and Czechoslovania), only last one defined in `crs_trans.ini` will be actually applied as QGIS default. If `destination` is omitted, value `CONFIGURATION` is used.
 
 ## Graph of configured coordinate transformation methods ##
 
